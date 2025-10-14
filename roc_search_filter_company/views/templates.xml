@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add assets for the company search functionality -->
+    <template id="assets_backend" name="company_search_assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/roc_search_filter_company/static/src/js/company_search_modal.js"/>
+            <link rel="stylesheet" type="text/scss" href="/roc_search_filter_company/static/src/css/style.scss"/>
+        </xpath>
+    </template>
+</odoo>
