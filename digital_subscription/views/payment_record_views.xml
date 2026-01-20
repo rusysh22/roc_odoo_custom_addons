@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action Window for Payment Record -->
+    <record id="payment_record_action_window" model="ir.actions.act_window">
+        <field name="name">Payment Records</field>
+        <field name="res_model">payment.record</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register payments for subscription invoices.
+            </p><p>
+                Payments are linked to invoices and update their status automatically.
+            </p>
+        </field>
+    </record>
+
+    <!-- Form View for Payment Record -->
+    <record id="payment_record_form_view" model="ir.ui.view">
+        <field name="name">payment.record.form</field>
+        <field name="model">payment.record</field>
+        <field name="arch" type="xml">
+            <form string="Payment Record">
+                <header>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ref" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="invoice_id"/>
+                            <field name="date"/>
+                            <field name="amount"/>
+                        </group>
+                        <group>
+                            <field name="payment_method"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Payment Record -->
+    <record id="payment_record_tree_view" model="ir.ui.view">
+        <field name="name">payment.record.tree</field>
+        <field name="model">payment.record</field>
+        <field name="arch" type="xml">
+            <tree string="Payment Records">
+                <field name="ref"/>
+                <field name="invoice_id"/>
+                <field name="date"/>
+                <field name="amount"/>
+                <field name="payment_method"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View for Payment Record -->
+    <record id="payment_record_search_view" model="ir.ui.view">
+        <field name="name">payment.record.search</field>
+        <field name="model">payment.record</field>
+        <field name="arch" type="xml">
+            <search string="Search Payments">
+                <field name="ref" string="Reference"/>
+                <field name="invoice_id" string="Invoice"/>
+                <field name="payment_method"/>
+                <field name="date"/>
+                <newline/>
+                <group expand="0" string="Group By">
+                    <filter string="Invoice" domain="[]" context="{'group_by':'invoice_id'}"/>
+                    <filter string="Payment Method" domain="[]" context="{'group_by':'payment_method'}"/>
+                    <filter string="Date" domain="[]" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

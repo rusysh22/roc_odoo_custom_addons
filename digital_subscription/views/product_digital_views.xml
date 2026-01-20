@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action Window for Product Digital -->
+    <record id="product_digital_action_window" model="ir.actions.act_window">
+        <field name="name">Digital Products</field>
+        <field name="res_model">product.digital</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first digital product!
+            </p><p>
+                Click the "Create" button to define a new digital product.
+            </p>
+        </field>
+    </record>
+
+    <!-- Form View for Product Digital -->
+    <record id="product_digital_form_view" model="ir.ui.view">
+        <field name="name">product.digital.form</field>
+        <field name="model">product.digital</field>
+        <field name="arch" type="xml">
+            <form string="Digital Product">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="price"/>
+                        </group>
+                        <group>
+                            <field name="tax_percent"/>
+                            <field name="total_price_with_tax_display"/>
+                            <field name="delivery_method"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Product Digital -->
+    <record id="product_digital_tree_view" model="ir.ui.view">
+        <field name="name">product.digital.tree</field>
+        <field name="model">product.digital</field>
+        <field name="arch" type="xml">
+            <tree string="Digital Products">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="price"/>
+                <field name="tax_percent"/>
+                <field name="total_price_with_tax"/>
+                <field name="delivery_method"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View for Product Digital -->
+    <record id="product_digital_search_view" model="ir.ui.view">
+        <field name="name">product.digital.search</field>
+        <field name="model">product.digital</field>
+        <field name="arch" type="xml">
+            <search string="Search Digital Products">
+                <field name="name" string="Product"/>
+                <field name="code"/>
+                <field name="tax_percent"/>
+                <field name="delivery_method"/>
+                <newline/>
+                <group expand="0" string="Group By">
+                    <filter string="Delivery Method" domain="[]" context="{'group_by':'delivery_method'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

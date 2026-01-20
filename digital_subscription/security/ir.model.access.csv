@@ -1,0 +1,16 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"access_product_digital_manager","product.digital.manager","model_product_digital","group_subscription_manager",1,1,1,1
+"access_product_digital_billing","product.digital.billing","model_product_digital","group_billing_user",1,0,0,0
+"access_product_digital_viewer","product.digital.viewer","model_product_digital","group_viewer",1,0,0,0
+"access_customer_partner_manager","customer.partner.manager","model_customer_partner","group_subscription_manager",1,1,1,1
+"access_customer_partner_billing","customer.partner.billing","model_customer_partner","group_billing_user",1,1,1,0
+"access_customer_partner_viewer","customer.partner.viewer","model_customer_partner","group_viewer",1,0,0,0
+"access_subscription_order_manager","subscription.order.manager","model_subscription_order","group_subscription_manager",1,1,1,1
+"access_subscription_order_billing","subscription.order.billing","model_subscription_order","group_billing_user",1,0,0,0
+"access_subscription_order_viewer","subscription.order.viewer","model_subscription_order","group_viewer",1,0,0,0
+"access_subscription_invoice_manager","subscription.invoice.manager","model_subscription_invoice","group_subscription_manager",1,1,1,1
+"access_subscription_invoice_billing","subscription.invoice.billing","model_subscription_invoice","group_billing_user",1,1,1,1
+"access_subscription_invoice_viewer","subscription.invoice.viewer","model_subscription_invoice","group_viewer",1,0,0,0
+"access_payment_record_manager","payment.record.manager","model_payment_record","group_subscription_manager",1,1,1,1
+"access_payment_record_billing","payment.record.billing","model_payment_record","group_billing_user",1,1,1,1
+"access_payment_record_viewer","payment.record.viewer","model_payment_record","group_viewer",1,0,0,0

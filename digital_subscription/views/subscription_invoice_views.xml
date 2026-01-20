@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action Window for Subscription Invoice -->
+    <record id="subscription_invoice_action_window" model="ir.actions.act_window">
+        <field name="name">Subscription Invoices</field>
+        <field name="res_model">subscription.invoice</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manage subscription invoices here.
+            </p><p>
+                Invoices are generated automatically based on subscriptions.
+            </p>
+        </field>
+    </record>
+
+    <!-- Form View for Subscription Invoice -->
+    <record id="subscription_invoice_form_view" model="ir.ui.view">
+        <field name="name">subscription.invoice.form</field>
+        <field name="model">subscription.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Subscription Invoice">
+                <header>
+                    <button name="action_paid" type="object" string="Mark as Paid" 
+                            class="oe_highlight" states="open,overdue"/>
+                    <button name="action_overdue" type="object" string="Mark as Overdue" 
+                            states="open"/>
+                    <button name="action_open" type="object" string="Mark as Open" 
+                            states="paid,overdue"/>
+                    <field name="status" widget="statusbar" 
+                           statusbar_visible="open,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ref" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="subscription_id"/>
+                            <field name="date_invoice"/>
+                        </group>
+                        <group>
+                            <field name="amount_total"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Subscription Invoice -->
+    <record id="subscription_invoice_tree_view" model="ir.ui.view">
+        <field name="name">subscription.invoice.tree</field>
+        <field name="model">subscription.invoice</field>
+        <field name="arch" type="xml">
+            <tree string="Subscription Invoices" decoration-danger="status=='overdue'" 
+                  decoration-success="status=='paid'" decoration-info="status=='open'">
+                <field name="ref"/>
+                <field name="subscription_id"/>
+                <field name="date_invoice"/>
+                <field name="amount_total"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View for Subscription Invoice -->
+    <record id="subscription_invoice_search_view" model="ir.ui.view">
+        <field name="name">subscription.invoice.search</field>
+        <field name="model">subscription.invoice</field>
+        <field name="arch" type="xml">
+            <search string="Search Invoices">
+                <field name="ref" string="Reference"/>
+                <field name="subscription_id" string="Subscription"/>
+                <field name="date_invoice" string="Date"/>
+                <field name="status"/>
+                <newline/>
+                <group expand="0" string="Group By">
+                    <filter string="Subscription" domain="[]" context="{'group_by':'subscription_id'}"/>
+                    <filter string="Status" domain="[]" context="{'group_by':'status'}"/>
+                    <filter string="Date" domain="[]" context="{'group_by':'date_invoice'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

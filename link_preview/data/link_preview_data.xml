@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2025 Your Name
+     See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <!-- Data konfigurasi default untuk link preview -->
+    <data noupdate="1">
+        <!-- Tidak ada data konfigurasi spesifik yang diperlukan untuk saat ini -->
+        <!-- Link preview akan bekerja berdasarkan inheritance template dan mixin -->
+    </data>
+</odoo>

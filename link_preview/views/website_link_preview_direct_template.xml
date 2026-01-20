@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2025 Your Name
+     See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <!-- Template untuk meta tags Open Graph dan Twitter Card yang bisa dipanggil secara langsung -->
+    <template id="link_preview_meta_tags_direct" name="Link Preview Meta Tags Direct">
+        <!-- Open Graph Meta Tags -->
+        <meta property="og:title" t-att-content="res_name or website.name or 'Odoo'" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" t-att-content="request.httprequest.url_root" />
+        <meta property="og:description" t-att-content="res_description or 'Welcome to our Odoo website'" />
+        <meta property="og:image" t-att-content="res_image_url or website.image_url or ''" />
+        <meta property="og:site_name" t-att-content="website.name or 'Odoo'" />
+        
+        <!-- Twitter Card Meta Tags -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" t-att-content="res_name or website.name or 'Odoo'" />
+        <meta name="twitter:description" t-att-content="res_description or 'Welcome to our Odoo website'" />
+        <meta name="twitter:image" t-att-content="res_image_url or website.image_url or ''" />
+        
+        <!-- Additional meta tags for better compatibility -->
+        <meta property="og:locale" content="en_US" />
+    </template>
+</odoo>

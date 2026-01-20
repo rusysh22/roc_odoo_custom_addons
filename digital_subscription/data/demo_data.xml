@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo Data for Digital Subscription Module -->
+
+    <!-- Digital Products -->
+    <record id="demo_product_1" model="product.digital">
+        <field name="name">Premium Streaming Service</field>
+        <field name="code">STREAM-PRM</field>
+        <field name="price">19.99</field>
+        <field name="delivery_method">streaming</field>
+        <field name="description">Access to premium streaming content with unlimited downloads</field>
+    </record>
+
+    <record id="demo_product_2" model="product.digital">
+        <field name="name">Music Download Package</field>
+        <field name="code">MUSIC-DWN</field>
+        <field name="price">9.99</field>
+        <field name="delivery_method">download</field>
+        <field name="description">Download package with 50+ high quality music tracks</field>
+    </record>
+
+    <record id="demo_product_3" model="product.digital">
+        <field name="name">API Access Plan</field>
+        <field name="code">API-ACC</field>
+        <field name="price">49.99</field>
+        <field name="delivery_method">api_access</field>
+        <field name="description">Monthly API access with up to 10,000 requests</field>
+    </record>
+
+    <!-- Customers -->
+    <record id="demo_customer_1" model="customer.partner">
+        <field name="name">John Smith</field>
+        <field name="email">john.smith@example.com</field>
+        <field name="phone">+1-234-567-8901</field>
+        <field name="billing_address">123 Main Street, New York, NY 10001</field>
+    </record>
+
+    <record id="demo_customer_2" model="customer.partner">
+        <field name="name">Sarah Johnson</field>
+        <field name="email">sarah.j@example.com</field>
+        <field name="phone">+1-345-678-9012</field>
+        <field name="billing_address">456 Oak Avenue, Los Angeles, CA 90210</field>
+    </record>
+
+    <record id="demo_customer_3" model="customer.partner">
+        <field name="name">Michael Brown</field>
+        <field name="email">m.brown@example.com</field>
+        <field name="phone">+1-456-789-0123</field>
+        <field name="billing_address">789 Pine Road, Chicago, IL 60601</field>
+    </record>
+
+    <!-- Subscriptions -->
+    <record id="demo_subscription_1" model="subscription.order">
+        <field name="reference">SUB00001</field>
+        <field name="customer_id" ref="demo_customer_1"/>
+        <field name="product_id" ref="demo_product_1"/>
+        <field name="start_date">2023-01-01</field>
+        <field name="end_date">2023-02-01</field>
+        <field name="period_months">1</field>
+        <field name="recurring_price">19.99</field>
+        <field name="status">active</field>
+    </record>
+
+    <record id="demo_subscription_2" model="subscription.order">
+        <field name="reference">SUB00002</field>
+        <field name="customer_id" ref="demo_customer_2"/>
+        <field name="product_id" ref="demo_product_2"/>
+        <field name="start_date">2023-02-01</field>
+        <field name="end_date">2023-05-01</field>
+        <field name="period_months">3</field>
+        <field name="recurring_price">9.99</field>
+        <field name="status">paused</field>
+    </record>
+
+    <!-- Invoices -->
+    <record id="demo_invoice_1" model="subscription.invoice">
+        <field name="ref">INV-SUB00001</field>
+        <field name="subscription_id" ref="demo_subscription_1"/>
+        <field name="date_invoice">2023-01-01</field>
+        <field name="amount_total">19.99</field>
+        <field name="status">paid</field>
+    </record>
+
+    <record id="demo_invoice_2" model="subscription.invoice">
+        <field name="ref">INV-SUB00002</field>
+        <field name="subscription_id" ref="demo_subscription_1"/>
+        <field name="date_invoice">2023-02-01</field>
+        <field name="amount_total">19.99</field>
+        <field name="status">open</field>
+    </record>
+
+    <!-- Payments -->
+    <record id="demo_payment_1" model="payment.record">
+        <field name="ref">PAY00001</field>
+        <field name="invoice_id" ref="demo_invoice_1"/>
+        <field name="date">2023-01-02</field>
+        <field name="amount">19.99</field>
+        <field name="payment_method">bank_transfer</field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action Window for Customer Partner -->
+    <record id="customer_partner_action_window" model="ir.actions.act_window">
+        <field name="name">Customer Partners</field>
+        <field name="res_model">customer.partner</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first customer!
+            </p><p>
+                Click the "Create" button to register a new customer.
+            </p>
+        </field>
+    </record>
+
+    <!-- Form View for Customer Partner -->
+    <record id="customer_partner_form_view" model="ir.ui.view">
+        <field name="name">customer.partner.form</field>
+        <field name="model">customer.partner</field>
+        <field name="arch" type="xml">
+            <form string="Customer Partner">
+                <header>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1 class="oe_inline">
+                            <field name="name" placeholder="Customer name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Billing Information">
+                            <field name="billing_address"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Customer Partner -->
+    <record id="customer_partner_tree_view" model="ir.ui.view">
+        <field name="name">customer.partner.tree</field>
+        <field name="model">customer.partner</field>
+        <field name="arch" type="xml">
+            <tree string="Customer Partners">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View for Customer Partner -->
+    <record id="customer_partner_search_view" model="ir.ui.view">
+        <field name="name">customer.partner.search</field>
+        <field name="model">customer.partner</field>
+        <field name="arch" type="xml">
+            <search string="Search Customers">
+                <field name="name" string="Customer"/>
+                <field name="email"/>
+                <newline/>
+                <group expand="0" string="Group By">
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

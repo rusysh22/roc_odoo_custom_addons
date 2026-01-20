@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu Item -->
+    <menuitem id="digital_subscription_menu_root" 
+              name="Digital Subscriptions" 
+              sequence="10"/>
+
+    <!-- Submenu: Products -->
+    <menuitem id="digital_subscription_products_menu"
+              name="Products"
+              parent="digital_subscription_menu_root"
+              sequence="10"/>
+              
+    <menuitem id="product_digital_action"
+              name="Digital Products"
+              parent="digital_subscription_products_menu"
+              action="product_digital_action_window"/>
+
+    <!-- Submenu: Customers -->
+    <menuitem id="digital_subscription_customers_menu"
+              name="Customers"
+              parent="digital_subscription_menu_root"
+              sequence="20"/>
+
+    <menuitem id="customer_partner_action"
+              name="Customer Partners"
+              parent="digital_subscription_customers_menu"
+              action="customer_partner_action_window"/>
+
+    <!-- Submenu: Subscriptions -->
+    <menuitem id="digital_subscription_orders_menu"
+              name="Subscriptions"
+              parent="digital_subscription_menu_root"
+              sequence="30"/>
+
+    <menuitem id="subscription_order_action"
+              name="Subscription Orders"
+              parent="digital_subscription_orders_menu"
+              action="subscription_order_action_window"/>
+
+    <!-- Submenu: Invoices -->
+    <menuitem id="digital_subscription_invoices_menu"
+              name="Invoices"
+              parent="digital_subscription_menu_root"
+              sequence="40"/>
+
+    <menuitem id="subscription_invoice_action"
+              name="Subscription Invoices"
+              parent="digital_subscription_invoices_menu"
+              action="subscription_invoice_action_window"/>
+
+    <!-- Submenu: Payments -->
+    <menuitem id="digital_subscription_payments_menu"
+              name="Payments"
+              parent="digital_subscription_menu_root"
+              sequence="50"/>
+
+    <menuitem id="payment_record_action"
+              name="Payment Records"
+              parent="digital_subscription_payments_menu"
+              action="payment_record_action_window"/>
+              
+    <!-- Submenu: Reports -->
+    <menuitem id="digital_subscription_reports_menu"
+              name="Reports"
+              parent="digital_subscription_menu_root"
+              sequence="60"/>
+</odoo>

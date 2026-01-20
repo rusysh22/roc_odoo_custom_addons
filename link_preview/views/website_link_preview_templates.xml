@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2025 Your Name
+     See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <!-- Template khusus untuk e-commerce products yang bisa dipanggil secara manual -->
+    <template id="link_preview_product_meta_tags_manual" name="Product Link Preview Meta Tags Manual">
+        <t t-if="product">
+            <meta property="og:title" t-att-content="product.name" />
+            <meta property="og:type" content="product" />
+            <meta property="og:url" t-att-content="request.httprequest.url_root" />
+            <meta property="og:description" t-att-content="product.description_sale or product.name" />
+            <t t-if="product.image">
+                <meta property="og:image" t-att-content="'/web/image/product.template/{}/image'.format(product.id)" />
+            </t>
+            <meta property="og:site_name" t-att-content="website.name or 'Odoo'" />
+            <meta property="product:price:amount" t-att-content="product.website_price or product.lst_price" />
+            <meta property="product:price:currency" t-att-content="product.currency_id.name or 'USD'" />
+        </t>
+        <!-- Twitter Card Meta Tags -->
+        <t t-if="product">
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" t-att-content="product.name" />
+            <meta name="twitter:description" t-att-content="product.description_sale or product.name" />
+            <t t-if="product.image">
+                <meta name="twitter:image" t-att-content="'/web/image/product.template/{}/image'.format(product.id)" />
+            </t>
+        </t>
+    </template>
+    
+    <!-- Template umum untuk link preview yang bisa dipanggil secara manual -->
+    <template id="link_preview_general_meta_tags_manual" name="General Link Preview Meta Tags Manual">
+        <meta property="og:title" t-att-content="res_name or website.name or 'Odoo'" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" t-att-content="request.httprequest.url_root" />
+        <meta property="og:description" t-att-content="res_description or 'Welcome to our Odoo website'" />
+        <meta property="og:image" t-att-content="res_image_url or website.image_url or ''" />
+        <meta property="og:site_name" t-att-content="website.name or 'Odoo'" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" t-att-content="res_name or website.name or 'Odoo'" />
+        <meta name="twitter:description" t-att-content="res_description or 'Welcome to our Odoo website'" />
+        <meta name="twitter:image" t-att-content="res_image_url or website.image_url or ''" />
+        <meta property="og:locale" content="en_US" />
+    </template>
+</odoo>

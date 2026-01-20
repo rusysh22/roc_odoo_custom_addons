@@ -1,0 +1,35 @@
+#Python Field
+total_price_with_tax_display = fields.Html(
+        string='Total Price with Tax',
+        compute='_compute_total_price_with_tax_display',
+        help='Rounded total price with hover for full precision value'
+    )
+
+
+#Python Compute Function
+@api.multi
+@api.depends('price', 'tax_percent')
+def _compute_total_price_with_tax_display(self):
+    """Compute HTML for total price with tax that shows formula on hover"""
+    for product in self:
+        # Calculate the precise value without rounding for the tooltip
+        precise_value = product.price * (1 + product.tax_percent / 100.0) if product.price and product.tax_percent >= 0 else product.price
+
+        # Integer rounded value for display
+        integer_value = int(round(precise_value))
+
+        # Format both values with thousands separator
+        formatted_display = f"{integer_value:,}"
+        formatted_precise = f"{precise_value:,.2f}"  # Show 2 decimal places with thousands separator in tooltip
+
+        product.total_price_with_tax_display = (
+            f'<span title="Precise Value: {formatted_precise}" '
+            f'style="cursor: pointer; font-weight: bold;">'
+            f'{formatted_display}'
+            f'</span>'
+        )
+
+
+
+#XML Field Display
+<field name="total_price_with_tax_display"/>
